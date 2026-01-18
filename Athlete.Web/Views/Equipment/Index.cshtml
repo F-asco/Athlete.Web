@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Athlete.Web.Models.Equipment>
+
+<h1 class="mb-4">Lista sprzętu</h1>
+
+<a href="/Equipment/Create" class="btn btn-primary mb-3">Dodaj sprzęt</a>
+
+<!-- WYSZUKIWANIE -->
+<form method="get" class="mb-4">
+    <input type="text" name="search" value="@ViewBag.CurrentSearch" placeholder="Szukaj..." class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Szukaj</button>
+</form>
+
+<!-- SORTOWANIE -->
+<div class="mb-4">
+    <strong>Sortuj według:</strong>
+    <a href="?sortOrder=name_asc&search=@ViewBag.CurrentSearch">Nazwa ↑</a> |
+    <a href="?sortOrder=name_desc&search=@ViewBag.CurrentSearch">Nazwa ↓</a> |
+    <a href="?sortOrder=price_asc&search=@ViewBag.CurrentSearch">Cena ↑</a> |
+    <a href="?sortOrder=price_desc&search=@ViewBag.CurrentSearch">Cena ↓</a>
+</div>
+
+<!-- KARTY SPRZĘTU -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card shadow-sm h-100">
+
+                <!-- Możesz tu dodać zdjęcie, jeśli kiedyś je wprowadzimy -->
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@item.Category</h6>
+
+                    <p class="card-text mt-3">
+                        <strong>Cena:</strong> @item.Price zł / dzień
+                    </p>
+                    
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Cart" asp-action="Add" asp-route-equipmentId="@item.Id" class="btn btn-primary mt-2"> Dodaj do koszyka </a>
+                        <a href="/Equipment/Edit/@item.Id" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a href="/Equipment/Delete/@item.Id" class="btn btn-danger btn-sm">Usuń</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- PAGINACJA -->
+<div class="mt-4">
+    <nav>
+        <ul class="pagination">
+
+            @if (ViewBag.Page > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?page=@(ViewBag.Page - 1)&search=@ViewBag.CurrentSearch&sortOrder=@ViewBag.CurrentSort">Poprzednia</a>
+                </li>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                    <a class="page-link" href="?page=@i&search=@ViewBag.CurrentSearch&sortOrder=@ViewBag.CurrentSort">@i</a>
+                </li>
+            }
+
+            @if (ViewBag.Page < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?page=@(ViewBag.Page + 1)&search=@ViewBag.CurrentSearch&sortOrder=@ViewBag.CurrentSort">Następna</a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+</div>

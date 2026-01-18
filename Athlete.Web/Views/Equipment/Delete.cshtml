@@ -1,0 +1,19 @@
+﻿@model Athlete.Web.Models.Equipment
+@{
+    Layout = "_Layout";
+}
+
+<h1>Usuń sprzęt</h1>
+
+<p>Czy na pewno chcesz usunąć ten sprzęt?</p>
+
+<ul>
+    <li><strong>Nazwa:</strong> @Model.Name</li>
+    <li><strong>Kategoria:</strong> @Model.Category</li>
+    <li><strong>Cena:</strong> @Model.Price zł</li>
+</ul>
+
+<form method="post" action="/Equipment/DeleteConfirmed/@Model.Id">
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a href="/Equipment" class="btn btn-secondary">Anuluj</a>
+</form>
